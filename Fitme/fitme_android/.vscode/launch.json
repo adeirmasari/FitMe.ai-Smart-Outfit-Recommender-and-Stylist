@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FitMe.ai: HP Android lewat USB",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=FITME_URL=http://127.0.0.1:8000"]
+    },
+    {
+      "name": "FitMe.ai: emulator Android",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=FITME_URL=http://10.0.2.2:8000"]
+    }
+  ]
+}
