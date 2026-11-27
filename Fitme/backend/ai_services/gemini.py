@@ -1,8 +1,10 @@
+
 """Gemini adapter memakai requests yang sudah ada di requirements.txt."""
 
 import base64
 import json
 import time
+import logging
 
 import requests
 from django.conf import settings
@@ -28,6 +30,9 @@ from .schema import (
     parse_clothing_check,
     parse_model_text,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 class GeminiProvider(VisionProvider):
@@ -126,20 +131,35 @@ class GeminiProvider(VisionProvider):
                         "Gemini network error"
                     ) from exc
             else:
-                if response.status_code in (401, 403, 404):
-                    raise ProviderNotConfigured(
-                        f"Gemini HTTP {response.status_code}"
+                if response.status_code >= 400:
+                    try:
+                        error_body = response.json()
+                        error_detail = error_body.get("error", {}).get(
+                            "message", "No error message provided"
+                        )
+                        error_status = error_body.get("error", {}).get(
+                            "status", ""
+                        )
+                    except (ValueError, AttributeError):
+                        error_detail = response.text[:1000]
+                        error_status = ""
+
+                    error_message = (
+                        f"Gemini HTTP {response.status_code} "
+                        f"({error_status}): {error_detail}"
                     )
 
-                if response.status_code in (429, 500, 502, 503, 504):
-                    if attempt + 1 == attempts:
-                        raise ProviderUnavailable(
-                            f"Gemini HTTP {response.status_code}"
-                        )
-                elif response.status_code >= 400:
-                    raise ProviderRejected(
-                        f"Gemini HTTP {response.status_code}"
-                    )
+                    logger.error("%s", error_message)
+
+                    if response.status_code in (401, 403, 404):
+                        raise ProviderNotConfigured(error_message)
+
+                    if response.status_code in (429, 500, 502, 503, 504):
+                        if attempt + 1 == attempts:
+                            raise ProviderUnavailable(error_message)
+                    else:
+                        raise ProviderRejected(error_message)
+
                 else:
                     if len(response.content) > 256 * 1024:
                         raise InvalidModelOutput(
