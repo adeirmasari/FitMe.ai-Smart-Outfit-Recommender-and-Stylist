@@ -703,3 +703,278 @@ body > dialog[aria-labelledby^="dlg-"] .dialog-actions { display: flex; justify-
   color: var(--muted, #777);
   text-align: center;
 }
+
+/* ==========================================
+   MOBILE RESPONSIVE FIX - ANDROID
+   ========================================== */
+
+@media (max-width: 760px) {
+  /* Global layout */
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  main,
+  main > *,
+  .page,
+  .page > *,
+  .shell > * {
+    min-width: 0;
+  }
+
+  img,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  /* Header and navigation */
+  .site-header .shell {
+    min-height: 60px;
+    gap: 10px;
+  }
+
+  .wordmark {
+    font-size: 1.25rem;
+    min-width: 0;
+  }
+
+  .nav {
+    inset-block-start: 60px;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+  }
+
+  /* General page spacing */
+  .page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .page-head,
+  .section-head {
+    gap: 12px;
+  }
+
+  .page-head h1,
+  .section-head h1,
+  .section-head h2 {
+    overflow-wrap: anywhere;
+  }
+
+  /* Homepage */
+  .hero .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-plates {
+    min-width: 0;
+  }
+
+  .hero .btn,
+  .hero .btn-ghost {
+    max-width: 100%;
+  }
+
+  /* Login and register */
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .auth-panel,
+  .auth-form,
+  .auth-form > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .auth-form input,
+  .auth-form select,
+  .auth-form textarea {
+    width: 100%;
+  }
+
+  /* Analyze */
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .workspace > *,
+  .dropzone {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .dropzone {
+    min-height: 280px;
+    padding: 20px 14px;
+  }
+
+  .preview-bar,
+  .result-actions {
+    flex-wrap: wrap;
+  }
+
+  /* Analysis result */
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .result > *,
+  .result-photo,
+  .result-block {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .result-photo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .result table {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* History */
+  .history-page-head {
+    gap: 16px;
+  }
+
+  .history-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .history-toolbar,
+  .history-toolbar-filters {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .history-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history-card {
+    grid-template-columns: minmax(76px, 28%) minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .history-card-content,
+  .history-card-heading,
+  .history-card-meta,
+  .history-card-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .history-card-summary {
+    overflow-wrap: anywhere;
+  }
+
+  /* Digital wardrobe */
+  .wardrobe-page {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wardrobe-page > *,
+  .wardrobe-page .wardrobe-toolbar {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .wardrobe-page .wardrobe-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wardrobe-page input,
+  .wardrobe-page select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Profile */
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .profile > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Dialogs */
+  dialog,
+  .dialog,
+  .modal {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 420px) {
+  .shell,
+  .wardrobe-page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .history-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .history-card-actions .btn,
+  .history-card-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dropzone {
+    min-height: 240px;
+    padding: 16px 12px;
+  }
+
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
