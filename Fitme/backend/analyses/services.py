@@ -117,9 +117,10 @@ def _fail(analysis, code):
 
 def run_analysis(analysis, provider=None):
     analysis = _claim(analysis.pk)
-    provider = provider or get_provider()
 
     try:
+        provider = provider or get_provider()
+
         with analysis.image.open("rb") as fh:
             image_bytes = model_input(fh.read())
         request = AnalysisRequest(
