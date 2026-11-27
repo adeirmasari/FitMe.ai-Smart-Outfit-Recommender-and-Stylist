@@ -203,37 +203,6 @@
             font-size: 12px;
         }
 
-        .auth-tabs {
-            display: flex;
-            gap: 6px;
-            padding: 6px;
-            margin-bottom: 18px;
-            background: #f0e7e5;
-            border-radius: 12px;
-        }
-
-        .auth-tabs a {
-            flex: 1;
-            padding: 11px 6px;
-            text-align: center;
-            text-decoration: none;
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 700;
-            border-radius: 9px;
-            transition: 0.2s;
-        }
-
-        .auth-tabs a:hover {
-            color: var(--maroon);
-        }
-
-        .auth-tabs a.active {
-            background: var(--white);
-            color: var(--maroon);
-            box-shadow: 0 2px 8px rgba(73, 39, 45, 0.08);
-        }
-
         @media (max-width: 480px) {
             body {
                 padding: 16px;
@@ -257,14 +226,6 @@
             <h1>FitMe.ai</h1>
             <p>Smart Outfit Recommender and Stylist</p>
         </header>
-
-        <nav class="auth-tabs" aria-label="Authentication">
-            <a href="/login">Login</a>
-            <a href="/register">Create Account</a>
-            <a href="/login/" class="active" aria-current="page">
-                Admin Login
-            </a>
-        </nav>
 
         <section class="login-card">
             <h2>Welcome</h2>
