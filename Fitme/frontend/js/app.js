@@ -83,7 +83,22 @@ function renderNav() {
     h("button", { class: "btn btn-ghost", type: "button", onclick: handleLogout }, "Log out"),
   );
   } else {
-    nav.append(link("/login", "Log in"), h("a", { class: "btn", href: "/register" }, "Create account"));
+    nav.append(
+      h("a", {
+        class: "btn btn-ghost",
+        href: "/login",
+        "aria-current": here === "/login" ? "page" : null,
+      }, "Log in"),
+      h("a", { class: "btn", href: "/register" }, "Create account"),
+      h("a", {
+        class: "btn btn-ghost",
+        href: "/login/",
+        onclick: (event) => {
+          event.preventDefault();
+          window.location.assign("/login/");
+        },
+      }, "Admin Login"),
+    );
   }
 }
 

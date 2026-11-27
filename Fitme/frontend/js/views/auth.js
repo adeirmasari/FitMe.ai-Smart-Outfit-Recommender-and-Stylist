@@ -53,7 +53,7 @@ function authTabs(active) {
   );
 }
 
-function shell(form, active) {
+function shell(form) {
   return h(
     "div",
     { class: "auth" },
@@ -70,7 +70,6 @@ function shell(form, active) {
     h(
       "div",
       { class: "auth-panel" },
-      authTabs(active),
       form,
     ),
   );
@@ -175,7 +174,7 @@ export function renderLogin(ctx) {
     ctx,
   );
 
-  return shell(form, "login");
+  return shell(form);
 }
 
 export function renderRegister(ctx) {
@@ -240,5 +239,5 @@ export function renderRegister(ctx) {
     ctx,
   );
 
-  return shell(form, "register");
+  return shell(form);
 }
